@@ -5,9 +5,7 @@ from huffman import codificar, decodificar
 from rsa import generate_keys, encrypt, decrypt
 
 
-# ==========================
 # Variables globales de estado
-# ==========================
 
 original_message: str = ""
 
@@ -27,12 +25,11 @@ verification_result: Optional[str] = None
 received_message: str = ""
 
 
-# ==========================
+
 # Funciones auxiliares
-# ==========================
 
 def init_rsa_keys() -> None:
-    """Genera un par de claves RSA simples."""
+    # Genera un par de claves RSA simples
     global public_key, private_key
 
     p = 61
@@ -41,12 +38,12 @@ def init_rsa_keys() -> None:
 
 
 def compute_fnv1_hash(message: str) -> int:
-    """Calcula el hash FNV1 usando tu implementación."""
+    # Calcula el hash FNV1 usando tu implementación
     return custom_hash_key(message, "")
 
 
 def input_message() -> None:
-    """Opción 1: ingresar mensaje."""
+    # ingresar mensaje
     global original_message, message_hash, compressed_bits, huffman_codes
     global signature, transmission_packet, verification_result, received_message
 
@@ -65,7 +62,7 @@ def input_message() -> None:
 
 
 def calculate_hash() -> None:
-    """Opción 2: calcular hash fnv1."""
+    # calcular hash fnv1
     global message_hash
 
     if not original_message:
@@ -77,7 +74,7 @@ def calculate_hash() -> None:
 
 
 def compress_message() -> None:
-    """Opción 3: compresión con Huffman."""
+    # compresión con Huffman
     global compressed_bits, huffman_codes
 
     if not original_message:
@@ -95,7 +92,7 @@ def compress_message() -> None:
 
 
 def sign_hash_with_rsa() -> None:
-    """Opción 4: firmar hash con RSA."""
+    # firmar hash con RSA
     global signature
 
     if message_hash is None:
@@ -116,7 +113,7 @@ def sign_hash_with_rsa() -> None:
 
 
 def simulate_sending() -> None:
-    """Opción 5: simular envío."""
+    # simular envío
     global transmission_packet
 
     if not compressed_bits or huffman_codes is None:
@@ -140,7 +137,7 @@ def simulate_sending() -> None:
 
 
 def decompress_and_verify() -> None:
-    """Opción 6: descomprimir y verificar autenticidad."""
+    # descomprimir y verificar autenticidad
     global received_message, verification_result
 
     if transmission_packet is None:
@@ -181,7 +178,7 @@ def decompress_and_verify() -> None:
 
 
 def show_authenticity() -> None:
-    """Opción 7: mostrar si es auténtico o alterado."""
+     # mostrar si es auténtico o alterado
     if verification_result is None:
         print("Debe verificar primero (opción 6).")
         return
